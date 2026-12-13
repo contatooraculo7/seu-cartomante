@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Seu Cartomante — consultas com Baralho Cigano, Baralho de Pomba Gira, mesas, sessões e trabalhos espirituais. Atendimento online para o Brasil e o exterior.">
+  <title>Seu Cartomante | O oráculo revela. Você escolhe o caminho.</title>
+  <style>
+    :root {
+      --black: #090909;
+      --panel: #11100f;
+      --panel-2: #171412;
+      --gold: #c7a45b;
+      --gold-light: #e6cf98;
+      --wine: #55202d;
+      --wine-light: #8a394b;
+      --cream: #eee8dc;
+      --muted: #b9b0a2;
+      --line: rgba(199,164,91,.25);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topline { height: 3px; background: linear-gradient(90deg, var(--wine), var(--gold), var(--wine)); }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9,9,9,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1160px; margin: auto; padding: 15px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { color: var(--gold-light); font: 22px var(--serif); letter-spacing: .12em; white-space: nowrap; }
+    .brand small { display:block; color: var(--muted); font: 9px var(--sans); letter-spacing: .28em; text-transform: uppercase; text-align:center; margin-top: -2px; }
+    nav { display:flex; align-items:center; gap: 22px; flex-wrap:wrap; justify-content:flex-end; }
+    nav a { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); transition: color .2s; }
+    nav a:hover { color: var(--gold-light); }
+    .hero {
+      min-height: 650px; display:grid; place-items:center; text-align:center; position:relative; overflow:hidden;
+      padding: 100px 24px 110px;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(85,32,45,.33), transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(199,164,91,.10), transparent 55%),
+        linear-gradient(180deg, #090909, #100d0d 70%, #090909);
+    }
+    .hero:before, .hero:after { content:""; position:absolute; width:360px; height:360px; border:1px solid rgba(199,164,91,.13); border-radius:50%; }
+    .hero:before { top:50%; left:50%; transform:translate(-50%,-50%); }
+    .hero:after { width:420px; height:420px; top:50%; left:50%; transform:translate(-50%,-50%); border-color:rgba(199,164,91,.07); }
+    .hero-inner { max-width:800px; position:relative; z-index:1; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.32em; font-size:10px; }
+    h1 { font: clamp(42px, 8vw, 76px)/1.08 var(--serif); color:var(--gold-light); letter-spacing:.07em; margin:20px 0 14px; font-weight:400; }
+    .hero-rule { width:76px; height:1px; background:var(--gold); margin:28px auto; }
+    .hero p { max-width:630px; margin:0 auto 32px; color:#d2c8b9; font: clamp(17px, 2.4vw, 21px)/1.7 var(--serif); }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:14px 24px; border:1px solid var(--gold); color:var(--gold-light);
+      text-transform:uppercase; letter-spacing:.14em; font-size:10px; font-weight:600;
+      transition:all .2s; background:rgba(199,164,91,.06);
+    }
+    .btn:hover { background:var(--gold); color:#100e0a; }
+    .btn.wine { border-color:var(--wine-light); background:var(--wine); color:#fff1e8; }
+    .btn.wine:hover { background:var(--wine-light); }
+    section { padding:84px 24px; }
+    .wrap { max-width:1080px; margin:auto; }
+    .section-head { text-align:center; max-width:720px; margin:0 auto 46px; }
+    .section-head .eyebrow { margin-bottom:12px; }
+    h2 { font: clamp(30px, 5vw, 43px)/1.2 var(--serif); font-weight:400; color:var(--gold-light); margin:0 0 16px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .intro { background:#0d0c0b; border-top:1px solid rgba(199,164,91,.08); border-bottom:1px solid rgba(199,164,91,.08); }
+    .intro-copy { max-width:780px; text-align:center; margin:auto; color:#d1c8bb; font:19px/1.9 var(--serif); }
+    .intro-copy strong { color:var(--gold-light); font-weight:400; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card {
+      background:linear-gradient(145deg, #171412, #100f0e); border:1px solid var(--line);
+      padding:26px; position:relative;
+    }
+    .card:before { content:""; position:absolute; left:26px; top:0; width:42px; height:2px; background:var(--gold); }
+    .card h3 { font:23px/1.25 var(--serif); color:var(--gold-light); font-weight:400; margin:8px 0 10px; }
+    .card p { color:var(--muted); font-size:14px; margin:0 0 18px; }
+    .price { color:var(--gold); font:20px var(--serif); white-space:nowrap; }
+    .duration { display:block; color:#d7cbb8; font-size:12px; margin-top:2px; }
+    .service-label { color:var(--wine-light); font-size:9px; text-transform:uppercase; letter-spacing:.2em; }
+    .service-section { background:#0c0b0b; }
+    .service-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .service {
+      padding:25px 27px; border:1px solid var(--line); background:var(--panel);
+      display:flex; justify-content:space-between; gap:18px; align-items:flex-start;
+    }
+    .service h3 { margin:0 0 7px; color:var(--gold-light); font:22px var(--serif); font-weight:400; }
+    .service p { color:var(--muted); margin:0; font-size:13px; }
+    .service .price { padding-top:3px; }
+    .subhead { margin:55px 0 22px; display:flex; align-items:center; gap:16px; }
+    .subhead h3 { color:var(--gold-light); font:26px var(--serif); font-weight:400; margin:0; white-space:nowrap; }
+    .subhead:after { content:""; height:1px; background:var(--line); flex:1; }
+    .pillars { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:18px 0; }
+    .pillar { border:1px solid rgba(199,164,91,.18); padding:12px 10px; text-align:center; color:#d9cdbb; font-size:11px; }
+    .number { display:block; color:var(--gold); font:20px var(--serif); margin-bottom:5px; }
+    .entity { background:linear-gradient(135deg, #170e11, #0e0c0c 75%); border:1px solid rgba(138,57,75,.55); padding:38px; max-width:800px; margin:auto; text-align:center; }
+    .entity h3 { color:#e0bd9e; font:31px var(--serif); font-weight:400; margin:8px 0; }
+    .entity .entity-deck { color:#b77983; text-transform:uppercase; font-size:10px; letter-spacing:.22em; }
+    .entity p { color:#d0c1b8; max-width:620px; margin:14px auto 20px; }
+    .entity-meta { display:flex; justify-content:center; gap:35px; flex-wrap:wrap; margin:22px 0; }
+    .entity-meta strong { display:block; color:var(--gold-light); font:23px var(--serif); font-weight:400; }
+    .entity-meta span { color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.13em; }
+    .note { color:#9f9588; font-size:12px; margin-top:18px; }
+    .price-list { border-top:1px solid var(--line); }
+    .price-row { display:flex; justify-content:space-between; gap:18px; padding:15px 3px; border-bottom:1px solid var(--line); color:#ddd3c5; }
+    .price-row span:last-child { color:var(--gold); white-space:nowrap; font-family:var(--serif); font-size:18px; }
+    .magic-box { border:1px solid var(--line); background:var(--panel); padding:30px; }
+    .magic-box h3 { font:26px var(--serif); color:var(--gold-light); font-weight:400; margin:0 0 12px; }
+    .magic-box p, .magic-box li { color:var(--muted); font-size:14px; }
+    .magic-box ul { padding-left:19px; }
+    .cta {
+      text-align:center; background:
+       radial-gradient(ellipse at 50% 0%, rgba(85,32,45,.32), transparent 58%),
+       #100d0d; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    }
+    .cta p { max-width:600px; margin:0 auto 28px; color:var(--muted); }
+    footer { padding:35px 24px; text-align:center; color:#847b70; font-size:11px; letter-spacing:.08em; }
+    footer .brand { display:inline-block; margin-bottom:12px; font-size:18px; }
+    .whatsapp-float {
+      position:fixed; right:20px; bottom:20px; z-index:30; border-radius:50px;
+      padding:14px 18px; background:#285b43; color:#fff; font-size:12px; font-weight:600;
+      box-shadow:0 8px 28px rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.15);
+    }
+    .whatsapp-float:hover { background:#347653; }
+    @media (max-width:800px) {
+      nav { gap:12px; } nav a { font-size:9px; }
+      .cards { grid-template-columns:repeat(2,1fr); }
+      .service-grid { grid-template-columns:1fr; }
+      .pillars { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:560px) {
+      .nav { padding:13px 16px; flex-direction:column; gap:12px; }
+      nav { justify-content:center; gap:10px 15px; }
+      .hero { min-height:570px; padding:75px 20px; }
+      .hero:before { width:290px; height:290px; } .hero:after { width:340px; height:340px; }
+      section { padding:65px 18px; }
+      .cards { grid-template-columns:1fr; }
+      .service { padding:21px; }
+      .service h3 { font-size:20px; }
+      .entity { padding:28px 20px; }
+      .entity-meta { gap:22px; }
+      .whatsapp-float { right:12px; bottom:12px; padding:12px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#inicio">SEU CARTOMANTE<small>ORÁCULO &amp; DIRECIONAMENTO</small></a>
+      <nav aria-label="Navegação principal">
+        <a href="#consultas">Consultas</a>
+        <a href="#mesas">Mesas</a>
+        <a href="#entidade">Entidade</a>
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#agendamento">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div class="eyebrow">Atendimento oracular online</div>
+        <h1>SEU CARTOMANTE</h1>
+        <div class="hero-rule"></div>
+        <p>Nem todo caminho revela seus segredos à primeira vista. Consulte o oráculo e encontre clareza para os próximos passos.</p>
+        <a class="btn" href="https://wa.me/5571983397747?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar uma consulta <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">O universo do oráculo</div>
+          <h2>Um olhar além do evidente</h2>
+        </div>
+        <p class="intro-copy">Existem momentos em que precisamos olhar além do que está visível. Com o auxílio dos oráculos, cada consulta oferece uma oportunidade de <strong>compreender situações, reconhecer influências e refletir sobre os caminhos</strong> que se apresentam. As leituras são conduzidas com atenção, discrição e respeito à individualidade de cada consulente.</p>
+      </div>
+    </section>
+
+    <section id="consultas">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Baralho Cigano</div>
+          <h2>Consultas rápidas</h2>
+          <p>Respostas e orientações para questões pontuais. Envio em até 24 horas.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><h3>Pergunta Unitária</h3><p>Uma questão objetiva para direcionar sua reflexão.</p><div class="price">R$ 15,00</div></article>
+          <article class="card"><h3>Aconselhamento</h3><p>Uma leitura voltada à orientação diante de uma situação.</p><div class="price">R$ 21,00</div></article>
+          <article class="card"><h3>Interpretação de Sonhos</h3><p>Uma leitura oracular para explorar os símbolos e sentidos do sonho.</p><div class="price">R$ 35,00</div></article>
+        </div>
+        <div class="subhead" id="mesas"><h3>Mesas prontas</h3></div>
+        <div class="cards">
+          <article class="card"><h3>Diamante</h3><p>Leitura voltada à tomada de decisões e à escolha de caminhos. Ajuda a compreender um cenário, identificar forças ocultas e refletir sobre qual direção seguir.</p><div class="price">R$ 45,00</div></article>
+          <article class="card">
+            <h3>O Mapa do Eu</h3><p>Análise de cinco pilares da personalidade, com orientação final sobre o pilar que necessita de atenção mais urgente.</p>
+            <div class="pillars">
+              <div class="pillar"><span class="number">01</span>Identidade e autoconceito</div>
+              <div class="pillar"><span class="number">02</span>Emocional e afetividade</div>
+              <div class="pillar"><span class="number">03</span>Mental e cognitivo</div>
+              <div class="pillar"><span class="number">04</span>Social e relacional</div>
+              <div class="pillar"><span class="number">05</span>Motivacional e comportamental</div>
+            </div><div class="price">R$ 50,00</div>
+          </article>
+          <article class="card"><h3>Moedas pelo Caminho</h3><p>Investiga o momento financeiro, fatores que podem bloquear o fluxo do dinheiro, oportunidades, um conselho e uma carta que indica a tendência relacionada à aplicação desse conselho.</p><div class="price">R$ 59,90</div></article>
+          <article class="card"><h3>Consulta dos Namorados</h3><p>Analisa a energia atual da relação, pensamentos e sentimentos ocultos do consulente, intenções do parceiro, obstáculos e tendências para os próximos meses.</p><div class="price">R$ 59,90</div></article>
+          <article class="card"><h3>Espelho do Destino</h3><p>Análise aprofundada de uma situação específica, explorando o passado, o momento presente e as tendências futuras.</p><div class="price">R$ 59,90</div></article>
+          <article class="card"><h3>Roda do Tempo</h3><p>Percorre diferentes áreas da vida, identificando o que merece atenção: passado, situação atual, tendências, obstáculos e conselhos para enfrentá-los.</p><div class="price">R$ 59,90</div></article>
+          <article class="card"><h3>7 Espelhos</h3><p>Visão abrangente do momento atual: mental e espiritual; amor e relacionamentos; carreira; finanças; saúde vital; pontos de atenção; e orientações para proteção diante do cenário apresentado.</p><div class="price">R$ 70,00</div></article>
+          <article class="card"><h3>Viagem da Alma</h3><p>Leitura espiritual sobre uma possível existência passada: quem você teria sido, maior desafio, questões cármicas ou pendências, aprendizados ou dons e possíveis relações com a missão na encarnação atual.</p><div class="price">R$ 75,00</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section" id="sessoes">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Atendimento reservado</div>
+          <h2>Sessões com hora marcada</h2>
+          <p>Um período reservado para uma consulta conduzida em horário combinado.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><h3>Sessão Alinhamento</h3><p>Atendimento com duração de 20 minutos.</p><div class="price">R$ 49,00</div></article>
+          <article class="card"><h3>Sessão Direcionamento</h3><p>Atendimento com duração de 40 minutos.</p><div class="price">R$ 89,90</div></article>
+        </div>
+        <div class="subhead"><h3>Acompanhamento energético</h3></div>
+        <div class="cards">
+          <article class="card"><h3>Alinhamento dos 7 Dias</h3><p>Acompanhamento energético pelo período de sete dias.</p><div class="price">R$ 39,00</div></article>
+          <article class="card"><h3>Alinhamento dos 30 Dias</h3><p>Acompanhamento energético pelo período de trinta dias.</p><div class="price">R$ 89,00</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="entidade">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Consulta independente</div>
+          <h2>Consulta com Entidade</h2>
+          <p>Uma modalidade própria, distinta das consultas com Baralho Cigano.</p>
+        </div>
+        <div class="entity">
+          <div class="entity-deck">Baralho de Pomba Gira</div>
+          <h3>Consulta com Entidade</h3>
+          <p>Destinada a questões espirituais específicas. Utilizada para confirmação de informações, esclarecimento de dúvidas sobre oferendas, confirmação de trabalhos espirituais, entregas e assuntos relacionados.</p>
+          <div class="entity-meta">
+            <div><strong>13 minutos</strong><span>Duração</span></div>
+            <div><strong>R$ 37,00</strong><span>Valor</span></div>
+          </div>
+          <a class="btn wine" href="https://wa.me/5571983397747?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20a%20Consulta%20com%20Entidade." target="_blank" rel="noopener">Agendar esta consulta ↗</a>
+          <div class="note">Serviço próprio e independente, não sendo uma etapa complementar da leitura com Baralho Cigano.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section" id="trabalhos">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Práticas e cuidados</div>
+          <h2>Magias, ofertas e banhos</h2>
+          <p>Trabalhos espirituais apresentados com clareza sobre valores e materiais necessários.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><h3>Oráculo + Banho de Ervas</h3><p>Consulta oracular acompanhada de banho de ervas, em modalidade avulsa.</p><div class="price">R$ 19,00</div></article>
+          <article class="card"><h3>Adicional Banho de Ervas</h3><p>Adicional para incluir banho de ervas em outro atendimento, quando aplicável.</p><div class="price">+ R$ 9,00</div></article>
+        </div>
+        <div class="subhead"><h3>Trabalhos espirituais</h3></div>
+        <div class="magic-box">
+          <h3>Magias — R$ 60,00</h3>
+          <p>Taxa fixa pelo trabalho: <strong style="color:var(--gold-light)">R$ 60,00</strong>. Os materiais necessários para a realização são cobrados separadamente, conforme a necessidade de cada trabalho.</p>
+          <ul><li>Adoçamento</li><li>Corte de laços</li></ul>
+          <p class="note">Os detalhes e materiais são esclarecidos previamente, de acordo com a finalidade do trabalho.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="agendamento">
+      <div class="wrap">
+        <div class="eyebrow">Seu próximo passo</div>
+        <h2>O seu caminho merece atenção.</h2>
+        <p>Permita-se olhar para além do evidente. Escolha a consulta desejada e entre em contato para combinar seu atendimento.</p>
+        <a class="btn" href="https://wa.me/5571983397747?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Seu%20Cartomante%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20uma%20consulta." target="_blank" rel="noopener">Falar pelo WhatsApp ↗</a>
+        <p class="note">Atendimento online para o Brasil e o exterior.<br>WhatsApp: +55 71 98339-7747</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand">SEU CARTOMANTE</div>
+    <div>ORÁCULO &amp; DIRECIONAMENTO</div>
+    <p>Atendimento online • Brasil e exterior</p>
+    <p>© <span id="year"></span> Seu Cartomante. Todos os direitos reservados.</p>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5571983397747?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20consultas." target="_blank" rel="noopener" aria-label="Falar com Seu Cartomante pelo WhatsApp">WhatsApp ↗</a>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
