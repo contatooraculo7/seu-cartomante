@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://contatooraculo7.github.io/seu-cartomante-/sitemap.xml
